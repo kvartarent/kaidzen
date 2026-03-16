@@ -20,24 +20,25 @@ export default function MicrostepScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.scroll}>
       <Text style={styles.intro}>
-        Выбери что-то абсурдно малое.{'\n'}
-        Настолько простое, что невозможно не сделать.
+        Выбери что-то абсурдно малое.{'\n'}Настолько простое, что невозможно не сделать.
       </Text>
 
       {available.map((step) => (
-        <TouchableOpacity key={step.id} style={styles.card} onPress={() => handleSelect(step)}>
+        <TouchableOpacity key={step.id} style={styles.card} onPress={() => handleSelect(step)} activeOpacity={0.7}>
           <Text style={styles.icon}>{step.icon}</Text>
           <View style={styles.cardText}>
             <Text style={styles.title}>{step.title}</Text>
             <Text style={styles.description}>{step.description}</Text>
           </View>
+          <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
       ))}
 
       {available.length === 0 && (
         <View style={styles.empty}>
+          <Text style={styles.emptyKanji}>剣</Text>
           <Text style={styles.emptyText}>
-            Все микрошаги уже активны. Продолжай закреплять текущие.
+            Все шаги активны.{'\n'}Продолжай закреплять текущие.
           </Text>
         </View>
       )}
@@ -49,16 +50,16 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   scroll: { padding: 20, gap: 12 },
   intro: {
-    fontSize: 15,
+    fontSize: 14,
     color: COLORS.textLight,
-    textAlign: 'center',
-    lineHeight: 24,
+    lineHeight: 22,
     fontStyle: 'italic',
     marginBottom: 8,
+    textAlign: 'center',
   },
   card: {
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 14,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -66,10 +67,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  icon: { fontSize: 32 },
+  icon: { fontSize: 30 },
   cardText: { flex: 1 },
-  title: { fontSize: 16, fontWeight: '600', color: COLORS.text },
-  description: { fontSize: 14, color: COLORS.textLight, marginTop: 4, lineHeight: 20 },
-  empty: { padding: 32, alignItems: 'center' },
+  title: { fontSize: 16, fontWeight: '700', color: COLORS.text },
+  description: { fontSize: 13, color: COLORS.textLight, marginTop: 3, lineHeight: 20 },
+  arrow: { fontSize: 22, color: COLORS.primary },
+  empty: { padding: 40, alignItems: 'center', gap: 12 },
+  emptyKanji: { fontSize: 48, color: COLORS.primary, opacity: 0.4 },
   emptyText: { fontSize: 15, color: COLORS.textLight, textAlign: 'center', lineHeight: 24 },
 });

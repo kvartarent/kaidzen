@@ -11,27 +11,32 @@ interface Props {
 }
 
 export default function MicrostepCard({ activeStep, isCompleted, progress, onComplete }: Props) {
+  const percent = Math.round((progress.day / progress.total) * 100);
+
   return (
     <View style={styles.card}>
-      <View style={styles.header}>
+      <View style={styles.topRow}>
         <Text style={styles.icon}>{activeStep.step.icon}</Text>
-        <View style={styles.headerText}>
-          <Text style={styles.title}>{activeStep.step.title}</Text>
-          <Text style={styles.day}>
-            День {progress.day} из {progress.total}
-            {progress.isLocked ? ' (закрепление)' : ' (можно усложнять)'}
-          </Text>
+        <View style={styles.dayBadge}>
+          <Text style={styles.dayNum}>{progress.day}</Text>
+          <Text style={styles.dayLabel}>/ {progress.total}</Text>
         </View>
       </View>
 
+      <Text style={styles.title}>{activeStep.step.title}</Text>
       <Text style={styles.description}>{activeStep.step.description}</Text>
 
       {/* Progress bar */}
-      <View style={styles.progressBg}>
-        <View
-          style={[styles.progressFill, { width: `${(progress.day / progress.total) * 100}%` }]}
-        />
+      <View style={styles.progressRow}>
+        <View style={styles.progressBg}>
+          <View style={[styles.progressFill, { width: `${percent}%` }]} />
+        </View>
+        <Text style={styles.progressText}>{percent}%</Text>
       </View>
+
+      <Text style={styles.statusText}>
+        {progress.isLocked ? '⚔ Закрепление — 14 дней' : '✦ Путь открыт — можно идти дальше'}
+      </Text>
 
       <TouchableOpacity
         style={[styles.button, isCompleted && styles.buttonDone]}
@@ -39,7 +44,7 @@ export default function MicrostepCard({ activeStep, isCompleted, progress, onCom
         disabled={isCompleted}
       >
         <Text style={[styles.buttonText, isCompleted && styles.buttonTextDone]}>
-          {isCompleted ? 'Сделано сегодня' : 'Выполнено'}
+          {isCompleted ? '✓  Выполнено сегодня' : 'Отметить выполнение'}
         </Text>
       </TouchableOpacity>
     </View>
@@ -55,31 +60,68 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     gap: 12,
   },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  icon: { fontSize: 32 },
-  headerText: { flex: 1 },
-  title: { fontSize: 18, fontWeight: '600', color: COLORS.text },
-  day: { fontSize: 13, color: COLORS.textLight, marginTop: 2 },
-  description: { fontSize: 15, color: COLORS.textLight, lineHeight: 22 },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  icon: { fontSize: 36 },
+  dayBadge: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 2,
+  },
+  dayNum: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: COLORS.primary,
+    lineHeight: 36,
+  },
+  dayLabel: {
+    fontSize: 16,
+    color: COLORS.textLight,
+    fontWeight: '500',
+  },
+  title: { fontSize: 20, fontWeight: '700', color: COLORS.text },
+  description: { fontSize: 14, color: COLORS.textLight, lineHeight: 22 },
+  progressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
   progressBg: {
-    height: 6,
-    backgroundColor: COLORS.primaryLight,
-    borderRadius: 3,
+    flex: 1,
+    height: 4,
+    backgroundColor: COLORS.border,
+    borderRadius: 2,
   },
   progressFill: {
-    height: 6,
+    height: 4,
     backgroundColor: COLORS.primary,
-    borderRadius: 3,
+    borderRadius: 2,
+  },
+  progressText: {
+    fontSize: 12,
+    color: COLORS.textLight,
+    width: 32,
+    textAlign: 'right',
+  },
+  statusText: {
+    fontSize: 12,
+    color: COLORS.textLight,
+    letterSpacing: 0.5,
   },
   button: {
     backgroundColor: COLORS.primary,
-    paddingVertical: 14,
+    paddingVertical: 15,
     borderRadius: 12,
     alignItems: 'center',
   },
   buttonDone: {
     backgroundColor: COLORS.primaryLight,
+    borderWidth: 1,
+    borderColor: COLORS.primaryDim,
   },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  buttonText: { color: '#fff', fontSize: 15, fontWeight: '700', letterSpacing: 0.5 },
   buttonTextDone: { color: COLORS.primary },
 });

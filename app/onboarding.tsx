@@ -42,35 +42,32 @@ export default function OnboardingScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        {/* Progress dots */}
-        <View style={styles.dots}>
-          {Array.from({ length: totalSteps }).map((_, i) => (
-            <View
-              key={i}
-              style={[styles.dot, i === step && styles.dotActive, i < step && styles.dotDone]}
-            />
-          ))}
+        {/* Progress line */}
+        <View style={styles.progressLine}>
+          <View style={[styles.progressFill, { width: `${((step) / (totalSteps - 1)) * 100}%` }]} />
         </View>
 
         {isIntro && (
           <View style={styles.content}>
-            <Text style={styles.emoji}>🌱</Text>
-            <Text style={styles.title}>Путь Кайдзен</Text>
+            <Text style={styles.kanjiLarge}>道</Text>
+            <Text style={styles.titleSmall}>ПУТЬ САМУРАЯ</Text>
+            <Text style={styles.title}>Начало пути</Text>
             <Text style={styles.subtitle}>
-              Здесь нет резких перемен.{'\n'}
-              Нет штрафов и чувства вины.{'\n'}
-              Только маленькие шаги и доверие к себе.
+              У самурая нет цели.{'\n'}
+              Есть только путь.{'\n'}
+              Один шаг. Каждый день.
             </Text>
+            <View style={styles.divider} />
             <Text style={styles.hint}>
-              Сейчас мы найдём твой Икигай —{'\n'}глубинную причину, ради которой стоит меняться.
+              Мы определим твой кодекс —{'\n'}глубинную причину, ради которой ты идёшь.
             </Text>
           </View>
         )}
 
         {!isIntro && !isSummary && (
           <View style={styles.content}>
-            <Text style={styles.questionNumber}>
-              Вопрос {questionIndex + 1} из {IKIGAI_QUESTIONS.length}
+            <Text style={styles.stepCounter}>
+              {questionIndex + 1} / {IKIGAI_QUESTIONS.length}
             </Text>
             <Text style={styles.question}>{IKIGAI_QUESTIONS[questionIndex].question}</Text>
             <Text style={styles.hint}>{IKIGAI_QUESTIONS[questionIndex].hint}</Text>
@@ -92,9 +89,11 @@ export default function OnboardingScreen() {
 
         {isSummary && (
           <View style={styles.content}>
-            <Text style={styles.emoji}>🎋</Text>
-            <Text style={styles.title}>Твой Икигай</Text>
+            <Text style={styles.kanjiLarge}>義</Text>
+            <Text style={styles.titleSmall}>КОД БУСИДО</Text>
+            <Text style={styles.title}>Твой кодекс</Text>
             <View style={styles.ikigaiCard}>
+              <View style={styles.ikigaiRedLine} />
               {answers.filter((a) => a.trim()).map((answer, i) => (
                 <Text key={i} style={styles.ikigaiText}>
                   {answer}
@@ -102,8 +101,8 @@ export default function OnboardingScreen() {
               ))}
             </View>
             <Text style={styles.hint}>
-              Эта карточка будет встречать тебя каждый день.{'\n'}
-              Не мотивация — а напоминание о том, что по-настоящему важно.
+              Этот кодекс будет встречать тебя каждый день.{'\n'}
+              Не мотивация — а твоя истинная причина.
             </Text>
           </View>
         )}
@@ -114,13 +113,13 @@ export default function OnboardingScreen() {
           disabled={!canGoNext}
         >
           <Text style={styles.buttonText}>
-            {isIntro ? 'Начать' : isSummary ? 'Сохранить и продолжить' : 'Дальше'}
+            {isIntro ? 'НАЧАТЬ ПУТЬ' : isSummary ? 'ПРИНЯТЬ КОДЕКС' : 'ДАЛЕЕ  ›'}
           </Text>
         </TouchableOpacity>
 
         {step > 0 && !isSummary && (
           <TouchableOpacity style={styles.backButton} onPress={() => setStep(step - 1)}>
-            <Text style={styles.backText}>Назад</Text>
+            <Text style={styles.backText}>‹ назад</Text>
           </TouchableOpacity>
         )}
       </ScrollView>
@@ -130,23 +129,77 @@ export default function OnboardingScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
-  scroll: { flexGrow: 1, padding: 24, paddingTop: 60, justifyContent: 'center' },
-  dots: { flexDirection: 'row', justifyContent: 'center', marginBottom: 32, gap: 8 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: COLORS.border },
-  dotActive: { backgroundColor: COLORS.primary, width: 24 },
-  dotDone: { backgroundColor: COLORS.primaryLight },
-  content: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  emoji: { fontSize: 64, marginBottom: 16 },
-  title: { fontSize: 28, fontWeight: '700', color: COLORS.text, textAlign: 'center', marginBottom: 16 },
-  subtitle: { fontSize: 16, color: COLORS.textLight, textAlign: 'center', lineHeight: 24, marginBottom: 24 },
-  hint: { fontSize: 14, color: COLORS.accent, textAlign: 'center', lineHeight: 22, fontStyle: 'italic', marginBottom: 24 },
-  questionNumber: { fontSize: 13, color: COLORS.textLight, marginBottom: 12, textTransform: 'uppercase', letterSpacing: 1 },
-  question: { fontSize: 22, fontWeight: '600', color: COLORS.text, textAlign: 'center', marginBottom: 12, lineHeight: 30 },
+  scroll: { flexGrow: 1, padding: 24, paddingTop: 60 },
+  progressLine: {
+    height: 2,
+    backgroundColor: COLORS.border,
+    borderRadius: 1,
+    marginBottom: 48,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 2,
+    backgroundColor: COLORS.primary,
+    borderRadius: 1,
+  },
+  content: { flex: 1, alignItems: 'center', gap: 16, paddingBottom: 32 },
+  kanjiLarge: {
+    fontSize: 72,
+    color: COLORS.primary,
+    lineHeight: 80,
+    fontWeight: '700',
+    opacity: 0.9,
+  },
+  titleSmall: {
+    fontSize: 11,
+    color: COLORS.primary,
+    letterSpacing: 4,
+    fontWeight: '700',
+    marginTop: -8,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: COLORS.text,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 18,
+    color: COLORS.textLight,
+    textAlign: 'center',
+    lineHeight: 30,
+  },
+  divider: {
+    width: 40,
+    height: 1,
+    backgroundColor: COLORS.primary,
+  },
+  hint: {
+    fontSize: 14,
+    color: COLORS.textLight,
+    textAlign: 'center',
+    lineHeight: 22,
+    fontStyle: 'italic',
+  },
+  stepCounter: {
+    fontSize: 13,
+    color: COLORS.primary,
+    letterSpacing: 3,
+    fontWeight: '700',
+    alignSelf: 'flex-start',
+  },
+  question: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: COLORS.text,
+    lineHeight: 32,
+    alignSelf: 'flex-start',
+  },
   input: {
     width: '100%',
-    minHeight: 100,
+    minHeight: 120,
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 12,
     padding: 16,
     fontSize: 16,
     color: COLORS.text,
@@ -157,24 +210,35 @@ const styles = StyleSheet.create({
   },
   ikigaiCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 12,
     padding: 20,
     width: '100%',
     borderWidth: 1,
-    borderColor: COLORS.primaryLight,
-    marginBottom: 16,
+    borderColor: COLORS.border,
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.primary,
     gap: 12,
   },
-  ikigaiText: { fontSize: 16, color: COLORS.text, lineHeight: 24, textAlign: 'center' },
+  ikigaiRedLine: {
+    width: 24,
+    height: 2,
+    backgroundColor: COLORS.primary,
+    marginBottom: 4,
+  },
+  ikigaiText: {
+    fontSize: 15,
+    color: COLORS.text,
+    lineHeight: 24,
+  },
   button: {
     backgroundColor: COLORS.primary,
     paddingVertical: 16,
-    borderRadius: 16,
+    borderRadius: 12,
     alignItems: 'center',
-    marginTop: 24,
+    marginTop: 8,
   },
-  buttonDisabled: { opacity: 0.4 },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '600' },
-  backButton: { alignItems: 'center', marginTop: 12, padding: 8 },
-  backText: { color: COLORS.textLight, fontSize: 15 },
+  buttonDisabled: { opacity: 0.3 },
+  buttonText: { color: '#fff', fontSize: 15, fontWeight: '700', letterSpacing: 2 },
+  backButton: { alignItems: 'center', marginTop: 16, padding: 8 },
+  backText: { color: COLORS.textLight, fontSize: 14 },
 });

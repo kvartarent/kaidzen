@@ -53,19 +53,27 @@ export default function HomeScreen() {
   const hasSteps = userData.activeSteps.length > 0;
   const firstStepMissed = hasSteps ? getMissedDays(userData.activeSteps[0].step.id) : 0;
 
+  const today = new Date().toLocaleDateString('ru-RU', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.scroll}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.greeting}>Путь Кайдзен</Text>
-        <Text style={styles.date}>
-          {new Date().toLocaleDateString('ru-RU', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-          })}
-        </Text>
+        <View>
+          <Text style={styles.appLabel}>ПУТЬ САМУРАЯ</Text>
+          <Text style={styles.greeting}>Сегодня{'\n'}твой день</Text>
+        </View>
+        <Text style={styles.kanjiHeader}>侍</Text>
       </View>
+
+      <Text style={styles.date}>{today}</Text>
+
+      {/* Red divider */}
+      <View style={styles.redDivider} />
 
       {/* Ikigai card */}
       <IkigaiCard ikigai={userData.ikigai} />
@@ -80,6 +88,9 @@ export default function HomeScreen() {
         </View>
       )}
 
+      {/* Section label */}
+      <Text style={styles.sectionLabel}>⚔  ТРЕНИРОВКА ВОИНА</Text>
+
       {/* Microsteps */}
       {hasSteps ? (
         userData.activeSteps.map((as) => (
@@ -93,16 +104,16 @@ export default function HomeScreen() {
         ))
       ) : (
         <TouchableOpacity style={styles.addCard} onPress={() => router.push('/microstep')}>
-          <Text style={styles.addEmoji}>🌱</Text>
-          <Text style={styles.addTitle}>Выбери свой первый микрошаг</Text>
-          <Text style={styles.addHint}>Начни с чего-то абсурдно малого</Text>
+          <Text style={styles.addKanji}>剣</Text>
+          <Text style={styles.addTitle}>Начать тренировку</Text>
+          <Text style={styles.addHint}>Выбери свой первый шаг воина</Text>
+          <Text style={styles.addArrow}>›</Text>
         </TouchableOpacity>
       )}
 
-      {/* Add new step button (if unlocked) */}
       {hasSteps && canAddNewStep() && (
         <TouchableOpacity style={styles.addSmall} onPress={() => router.push('/microstep')}>
-          <Text style={styles.addSmallText}>+ Добавить новый микрошаг</Text>
+          <Text style={styles.addSmallText}>+ Добавить новый шаг</Text>
         </TouchableOpacity>
       )}
 
@@ -114,60 +125,106 @@ export default function HomeScreen() {
 
       {/* Journal link */}
       <TouchableOpacity style={styles.journalLink} onPress={() => router.push('/journal')}>
-        <Text style={styles.journalText}>Дневник смыслов</Text>
+        <Text style={styles.journalKanji}>記</Text>
+        <Text style={styles.journalText}>Путевой дневник</Text>
+        <Text style={styles.journalArrow}>›</Text>
       </TouchableOpacity>
 
-      <View style={{ height: 40 }} />
+      <View style={{ height: 48 }} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
-  scroll: { padding: 20, paddingTop: 60, gap: 16 },
+  scroll: { padding: 20, paddingTop: 64, gap: 16 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: COLORS.bg },
-  header: { marginBottom: 4 },
-  greeting: { fontSize: 28, fontWeight: '700', color: COLORS.text },
-  date: { fontSize: 14, color: COLORS.textLight, marginTop: 4, textTransform: 'capitalize' },
+
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  appLabel: {
+    fontSize: 11,
+    color: COLORS.primary,
+    letterSpacing: 3,
+    fontWeight: '700',
+    marginBottom: 6,
+  },
+  greeting: {
+    fontSize: 34,
+    fontWeight: '700',
+    color: COLORS.text,
+    lineHeight: 40,
+  },
+  kanjiHeader: {
+    fontSize: 56,
+    color: COLORS.primary,
+    opacity: 0.3,
+    lineHeight: 60,
+  },
+  date: {
+    fontSize: 13,
+    color: COLORS.textLight,
+    textTransform: 'capitalize',
+    marginTop: -4,
+  },
+  redDivider: {
+    height: 1,
+    backgroundColor: COLORS.primary,
+    opacity: 0.4,
+    marginVertical: 4,
+  },
+  sectionLabel: {
+    fontSize: 11,
+    color: COLORS.textLight,
+    letterSpacing: 2,
+    fontWeight: '700',
+    marginTop: 4,
+  },
   completionCard: {
     backgroundColor: COLORS.primaryLight,
     borderRadius: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: COLORS.primaryDim,
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.primary,
   },
   completionText: {
     fontSize: 14,
-    color: COLORS.primary,
-    textAlign: 'center',
+    color: COLORS.text,
     fontStyle: 'italic',
     lineHeight: 22,
   },
   addCard: {
     backgroundColor: COLORS.card,
     borderRadius: 16,
-    padding: 32,
+    padding: 28,
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderStyle: 'dashed',
   },
-  addEmoji: { fontSize: 40 },
-  addTitle: { fontSize: 18, fontWeight: '600', color: COLORS.text },
-  addHint: { fontSize: 14, color: COLORS.textLight, fontStyle: 'italic' },
-  addSmall: {
-    alignItems: 'center',
-    padding: 12,
-  },
-  addSmallText: { fontSize: 15, color: COLORS.primary, fontWeight: '500' },
+  addKanji: { fontSize: 40, color: COLORS.primary, opacity: 0.7 },
+  addTitle: { fontSize: 18, fontWeight: '700', color: COLORS.text },
+  addHint: { fontSize: 14, color: COLORS.textLight },
+  addArrow: { fontSize: 20, color: COLORS.primary, marginTop: 4 },
+  addSmall: { alignItems: 'center', padding: 8 },
+  addSmallText: { fontSize: 14, color: COLORS.primary, fontWeight: '600', letterSpacing: 0.5 },
+
   journalLink: {
-    alignItems: 'center',
-    padding: 14,
     backgroundColor: COLORS.card,
     borderRadius: 12,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  journalText: { fontSize: 15, color: COLORS.textLight },
+  journalKanji: { fontSize: 24, color: COLORS.gold },
+  journalText: { flex: 1, fontSize: 15, color: COLORS.textLight },
+  journalArrow: { fontSize: 20, color: COLORS.textLight },
 });

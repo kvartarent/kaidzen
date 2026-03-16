@@ -7,9 +7,9 @@ export default function RootLayout() {
     <AppProvider>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: COLORS.bg },
+          headerStyle: { backgroundColor: COLORS.card },
           headerTintColor: COLORS.text,
-          headerTitleStyle: { fontWeight: '600' },
+          headerTitleStyle: { fontWeight: '700' },
           contentStyle: { backgroundColor: COLORS.bg },
           headerShadowVisible: false,
         }}
@@ -21,11 +21,11 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="microstep"
-          options={{ title: 'Выбери микрошаг', presentation: 'modal' }}
+          options={{ title: 'ВЫБЕРИ ШАГ', presentation: 'modal' }}
         />
         <Stack.Screen
           name="journal"
-          options={{ title: 'Дневник смыслов' }}
+          options={{ title: 'ПУТЕВОЙ ДНЕВНИК' }}
         />
       </Stack>
     </AppProvider>

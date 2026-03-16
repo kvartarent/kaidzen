@@ -8,15 +8,11 @@ interface Props {
 }
 
 export default function HaraHachiBuSlider({ onLog }: Props) {
-  const [value, setValue] = useState(50);
+  const [value, setValue] = useState(60);
   const [logged, setLogged] = useState(false);
   const [message, setMessage] = useState('');
 
   const levels = [20, 40, 60, 80, 100];
-
-  const handleSelect = (percent: number) => {
-    setValue(percent);
-  };
 
   const handleLog = () => {
     onLog(value);
@@ -29,25 +25,31 @@ export default function HaraHachiBuSlider({ onLog }: Props) {
   if (logged && message) {
     return (
       <View style={styles.card}>
+        <View style={styles.header}>
+          <View style={styles.redLine} />
+          <Text style={styles.label}>ХАРАХАЧИБУ</Text>
+        </View>
         <Text style={styles.messageText}>{message}</Text>
       </View>
     );
   }
 
-  if (logged) {
-    return null;
-  }
+  if (logged) return null;
 
   return (
     <View style={styles.card}>
-      <Text style={styles.label}>Харахачибу</Text>
-      <Text style={styles.question}>На сколько процентов ты выложился сегодня?</Text>
+      <View style={styles.header}>
+        <View style={styles.redLine} />
+        <Text style={styles.label}>ХАРАХАЧИБУ</Text>
+      </View>
+      <Text style={styles.question}>На сколько процентов ты выложился?</Text>
+
       <View style={styles.levels}>
         {levels.map((level) => (
           <TouchableOpacity
             key={level}
             style={[styles.levelButton, value === level && styles.levelActive]}
-            onPress={() => handleSelect(level)}
+            onPress={() => setValue(level)}
           >
             <Text style={[styles.levelText, value === level && styles.levelTextActive]}>
               {level}%
@@ -55,9 +57,11 @@ export default function HaraHachiBuSlider({ onLog }: Props) {
           </TouchableOpacity>
         ))}
       </View>
+
       <Text style={styles.hint}>
-        {value <= 80 ? 'Оставляешь запас для жизни' : 'Может, стоит оставить немного сил?'}
+        {value <= 80 ? '— Мудрый воин хранит силы' : '— Не сожги себя дотла'}
       </Text>
+
       <TouchableOpacity style={styles.button} onPress={handleLog}>
         <Text style={styles.buttonText}>Записать</Text>
       </TouchableOpacity>
@@ -74,36 +78,35 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     gap: 12,
   },
-  label: {
-    fontSize: 12,
-    color: COLORS.textLight,
-    textTransform: 'uppercase',
-    letterSpacing: 1.5,
-  },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  redLine: { width: 16, height: 2, backgroundColor: COLORS.gold },
+  label: { fontSize: 11, color: COLORS.gold, letterSpacing: 3, fontWeight: '700' },
   question: { fontSize: 16, fontWeight: '600', color: COLORS.text },
   levels: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
   levelButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-    backgroundColor: COLORS.primaryLight,
-  },
-  levelActive: { backgroundColor: COLORS.primary },
-  levelText: { fontSize: 15, color: COLORS.primary, fontWeight: '600' },
-  levelTextActive: { color: '#fff' },
-  hint: { fontSize: 13, color: COLORS.textLight, textAlign: 'center', fontStyle: 'italic' },
-  button: {
-    backgroundColor: COLORS.accent,
+    flex: 1,
     paddingVertical: 12,
+    borderRadius: 10,
+    backgroundColor: COLORS.cardAlt,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  levelActive: {
+    backgroundColor: COLORS.goldLight,
+    borderColor: COLORS.gold,
+  },
+  levelText: { fontSize: 14, color: COLORS.textLight, fontWeight: '600' },
+  levelTextActive: { color: COLORS.gold },
+  hint: { fontSize: 13, color: COLORS.textLight, fontStyle: 'italic', textAlign: 'center' },
+  button: {
+    backgroundColor: COLORS.cardAlt,
+    paddingVertical: 13,
     borderRadius: 12,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.gold,
   },
-  buttonText: { color: '#fff', fontSize: 15, fontWeight: '600' },
-  messageText: {
-    fontSize: 15,
-    color: COLORS.text,
-    lineHeight: 24,
-    textAlign: 'center',
-    fontStyle: 'italic',
-  },
+  buttonText: { color: COLORS.gold, fontSize: 15, fontWeight: '700', letterSpacing: 1 },
+  messageText: { fontSize: 15, color: COLORS.text, lineHeight: 24, fontStyle: 'italic' },
 });

@@ -14,8 +14,13 @@ export default function WabiSabiMessage({ missedDays }: Props) {
 
   return (
     <View style={styles.card}>
-      <Text style={styles.emoji}>🌸</Text>
-      <Text style={styles.title}>Ваби-саби</Text>
+      <View style={styles.header}>
+        <Text style={styles.kanji}>刀</Text>
+        <View style={styles.headerText}>
+          <Text style={styles.label}>ЧЕСТЬ В ПОРАЖЕНИИ</Text>
+          <Text style={styles.subtitle}>Воин, который упал и встал — непобеждён</Text>
+        </View>
+      </View>
       <Text style={styles.message}>{message}</Text>
     </View>
   );
@@ -23,26 +28,38 @@ export default function WabiSabiMessage({ missedDays }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: COLORS.accentLight,
+    backgroundColor: COLORS.card,
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: COLORS.accent,
-    alignItems: 'center',
-    gap: 8,
+    borderColor: COLORS.border,
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.gold,
+    gap: 12,
   },
-  emoji: { fontSize: 32 },
-  title: {
+  header: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  kanji: {
+    fontSize: 36,
+    color: COLORS.gold,
+    fontWeight: '700',
+    lineHeight: 40,
+  },
+  headerText: { flex: 1, gap: 2 },
+  label: {
+    fontSize: 11,
+    color: COLORS.gold,
+    letterSpacing: 3,
+    fontWeight: '700',
+  },
+  subtitle: {
     fontSize: 12,
-    color: COLORS.accent,
-    textTransform: 'uppercase',
-    letterSpacing: 1.5,
+    color: COLORS.textLight,
+    fontStyle: 'italic',
   },
   message: {
     fontSize: 15,
     color: COLORS.text,
     lineHeight: 24,
-    textAlign: 'center',
     fontStyle: 'italic',
   },
 });
